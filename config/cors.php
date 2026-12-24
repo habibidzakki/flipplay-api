@@ -1,11 +1,12 @@
 <?php
 
 $frontendOrigins = array_values(array_filter(array_map(
-    'trim',
-    explode(',', (string) env('FRONTEND_URL', ''))
+    static fn (string $origin): string => rtrim(trim($origin), '/'),
+    explode(',', (string) env('FRONTEND_URL', '*'))
 )));
 
 $defaultOrigins = [
+    'https://flipplay-180.vercel.app',
     'http://127.0.0.1:5500',
     'http://localhost:5500',
 ];
@@ -21,9 +22,8 @@ return [
     | Cross-Origin Resource Sharing (CORS) Configuration
     |--------------------------------------------------------------------------
     |
-    | Set FRONTEND_URL di Railway (bisa satu URL Vercel, beberapa URL dipisah
-    | koma, atau "*" untuk semua origin). Akses lokal Live Server (port 5500)
-    | tetap diizinkan secara default.
+    | Mengizinkan domain frontend produksi Vercel, Live Server lokal, dan
+    | nilai env FRONTEND_URL (default "*" selama supports_credentials false).
     |
     */
 
