@@ -30,6 +30,7 @@ class Media extends Model
         'release_year',
         'rating',
         'description',
+        'file_path',
     ];
 
     /**

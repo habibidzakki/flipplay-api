@@ -19,6 +19,7 @@ class StoreMediaRequest extends BaseMediaRequest
             'release_year' => ['nullable', 'integer', 'min:1900', 'max:2030'],
             'rating' => ['nullable', 'numeric', 'min:0', 'max:10'],
             'description' => ['nullable', 'string'],
+            'file_path' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ];
     }
 }

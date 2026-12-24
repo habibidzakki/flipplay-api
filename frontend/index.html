@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipPlay — Setiap Cerita Punya Dunianya</title>
+    <meta name="description" content="Jelajahi anime, manga, dan drama yang membawamu ke dunia cerita tanpa batas.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="./index.html" class="brand" aria-label="FlipPlay, ke beranda">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+                </span>
+                <span class="brand-text">Flip<span class="gradient-text">Play</span></span>
+            </a>
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a href="./index.html" class="nav-link active">Katalog</a>
+                <a href="./creator-studio.html" id="nav-creator-studio" class="nav-link hidden">Creator Studio</a>
+
+                <div id="nav-guest-actions" class="nav-links">
+                    <a href="./login.html" class="btn btn-secondary btn-sm">Login</a>
+                    <a href="./register.html" class="btn btn-primary btn-sm">Register</a>
+                </div>
+
+                <div id="nav-user-actions" class="nav-links hidden">
+                    <span id="nav-user-label" class="user-pill"></span>
+                    <button type="button" id="btn-check-me" class="btn btn-secondary btn-sm">Cek Sesi (/auth/me)</button>
+                    <button type="button" id="btn-logout" class="btn btn-danger btn-sm">Logout</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="beranda" class="hero-section">
+            <div class="hero-bg" aria-hidden="true">
+                <div class="hero-bg-grad"></div>
+                <div class="hero-blob hero-blob-pink"></div>
+                <div class="hero-blob hero-blob-orange"></div>
+                <div class="hero-ribbon"></div>
+            </div>
+
+            <div class="hero-grid">
+                <div>
+                    <p class="hero-pill">ANIME &bull; MANGA &bull; DRAMA</p>
+
+                    <h1 class="hero-title">
+                        <span class="line">Setiap Cerita</span>
+                        <span class="line">Punya</span>
+                        <span class="hero-title-accent gradient-text">
+                            Dunianya.
+                            <svg viewBox="0 0 300 14" preserveAspectRatio="none" class="hero-squiggle" aria-hidden="true">
+                                <path d="M2 9 C 50 2, 100 13, 150 7 S 250 3, 298 8" fill="none" stroke="#fb923c" stroke-width="5" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </h1>
+
+                    <p class="hero-lead">
+                        Jelajahi anime, manga, dan drama yang membawamu ke dunia cerita tanpa batas.
+                    </p>
+
+                    <div class="hero-cta-group">
+                        <a href="#katalog" class="btn btn-hero-primary">Mulai Menjelajah</a>
+                        <a href="#search-input" class="btn btn-hero-secondary">Temukan Cerita</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-backdrop-card" aria-hidden="true"></div>
+
+                    <div class="hero-media-frame">
+                        <p class="hero-fallback-text" aria-hidden="true">FlipPlay</p>
+                        <img
+                            src="https://images.unsplash.com/photo-1733829530511-7e23bccc5f06?auto=format&fit=crop&w=1000&q=75"
+                            srcset="https://images.unsplash.com/photo-1733829530511-7e23bccc5f06?auto=format&fit=crop&w=600&q=75 600w, https://images.unsplash.com/photo-1733829530511-7e23bccc5f06?auto=format&fit=crop&w=1000&q=75 1000w, https://images.unsplash.com/photo-1733829530511-7e23bccc5f06?auto=format&fit=crop&w=1600&q=75 1600w"
+                            sizes="(min-width: 1024px) 512px, (min-width: 640px) 480px, 90vw"
+                            alt="Jalan kota Tokyo saat senja dengan langit oranye kemerahan dan lampu neon menyala"
+                            fetchpriority="high"
+                            decoding="async"
+                            referrerpolicy="no-referrer"
+                            class="hero-cover-img"
+                        >
+                        <div class="hero-img-overlay-dark" aria-hidden="true"></div>
+                        <div class="hero-img-overlay-tint" aria-hidden="true"></div>
+
+                        <div class="hero-player-bar" aria-hidden="true">
+                            <span class="hero-play-btn">
+                                <svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+                            </span>
+                            <div class="hero-progress-track">
+                                <div class="hero-progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-bubble" aria-hidden="true">
+                        Mulai dari Bab 1!
+                        <span class="hero-bubble-tail"></span>
+                    </div>
+
+                    <svg viewBox="-12 -12 24 24" class="hero-sparkle" aria-hidden="true">
+                        <path d="M0-11 L3-3 L11 0 L3 3 L0 11 L-3 3 L-11 0 L-3-3Z" fill="#fbbf24" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/>
+                    </svg>
+
+                    <div class="hero-eye-sticker" aria-hidden="true">
+                        <svg viewBox="0 0 200 200">
+                            <defs>
+                                <linearGradient id="eBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ec4899"/><stop offset="1" stop-color="#e11d48"/></linearGradient>
+                                <radialGradient id="eIris" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#fde68a"/><stop offset=".6" stop-color="#fb923c"/><stop offset="1" stop-color="#9f1239"/></radialGradient>
+                                <pattern id="eDots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.2" fill="#fff" fill-opacity=".25"/></pattern>
+                            </defs>
+                            <rect width="200" height="200" fill="url(#eBg)"/>
+                            <rect width="200" height="200" fill="url(#eDots)"/>
+                            <g stroke="#fff" stroke-opacity=".35" stroke-width="2"><path d="M0 20 L50 80"/><path d="M200 20 L150 80"/><path d="M0 180 L50 120"/><path d="M200 180 L150 120"/></g>
+                            <path d="M20 100 Q100 40 180 100 Q100 160 20 100 Z" fill="#fff"/>
+                            <circle cx="100" cy="100" r="38" fill="url(#eIris)"/>
+                            <circle cx="100" cy="100" r="16" fill="#171717"/>
+                            <circle cx="87" cy="86" r="9" fill="#fff"/>
+                            <circle cx="114" cy="116" r="4" fill="#fff" fill-opacity=".85"/>
+                            <path d="M16 102 Q100 34 184 102" fill="none" stroke="#171717" stroke-width="7" stroke-linecap="round"/>
+                            <path d="M182 100 L196 88 M170 84 L182 68 M30 62 Q100 22 170 58" fill="none" stroke="#171717" stroke-width="5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="katalog" class="container catalog-section">
+            <div class="catalog-header">
+                <div>
+                    <div class="catalog-badge">
+                        <span class="catalog-dot" aria-hidden="true"></span>
+                        <span>Katalog Live FlipPlay</span>
+                    </div>
+                    <h2 class="catalog-title">The <span class="gradient-text">Vibe Grid</span></h2>
+                    <p class="catalog-subtitle">Jelajahi anime, drama, film, dan serial yang tersimpan di FlipPlay.</p>
+                </div>
+
+                <form id="search-form" class="hero-search">
+                    <input
+                        type="search"
+                        id="search-input"
+                        class="search-input"
+                        aria-label="Cari judul"
+                        placeholder="Cari judul anime, drama, movie..."
+                    >
+                    <button type="submit" id="btn-search" class="btn btn-primary btn-sm">Cari</button>
+                    <button type="button" id="btn-reset-search" class="btn btn-secondary btn-sm">Reset</button>
+                </form>
+            </div>
+
+            <div id="status-banner" class="alert hidden" role="status"></div>
+
+            <div id="loading-indicator" class="loading-box hidden">
+                <span class="spinner" aria-hidden="true"></span>
+                <span>Memuat katalog FlipPlay dari API...</span>
+            </div>
+
+            <section id="media-grid" class="media-grid"></section>
+
+            <div id="pagination" class="pagination"></div>
+        </section>
+    </main>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>

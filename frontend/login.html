@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — FlipPlay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="./index.html" class="brand" aria-label="FlipPlay, ke beranda">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+                </span>
+                <span class="brand-text">Flip<span class="gradient-text">Play</span></span>
+            </a>
+            <nav class="nav-links">
+                <a href="./index.html" class="nav-link">Katalog</a>
+                <a href="./register.html" class="btn btn-primary btn-sm">Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-page">
+        <div class="auth-wrapper">
+            <div class="auth-card">
+                <h1>Masuk ke FlipPlay</h1>
+                <p class="auth-subtitle">Gunakan akun user atau creator untuk mengakses fitur terproteksi.</p>
+
+                <div id="auth-notice" class="alert alert-info hidden"></div>
+                <div id="login-error" class="alert alert-error hidden"></div>
+
+                <form id="login-form" novalidate>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="raka@flipplay.test" required>
+                        <span id="error-email" class="field-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="password123" required>
+                        <span id="error-password" class="field-error"></span>
+                    </div>
+
+                    <button type="submit" id="btn-login" class="btn btn-primary btn-block">
+                        Login
+                    </button>
+                </form>
+
+                <p class="auth-footer">
+                    Belum punya akun? <a href="./register.html">Daftar di sini</a>
+                </p>
+
+                <div class="demo-box">
+                    <strong>Akun Demo Seeder:</strong><br>
+                    User: <code>raka@flipplay.test</code> / <code>password123</code><br>
+                    Creator: <code>creator@flipplay.test</code> / <code>password123</code>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="./js/login.js"></script>
+</body>
+</html>

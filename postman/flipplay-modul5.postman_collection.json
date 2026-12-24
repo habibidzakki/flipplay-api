@@ -1,0 +1,765 @@
+{
+  "info": {
+    "_postman_id": "a7b6c5d4-3e2f-4a1b-9c8d-0123456789ef",
+    "name": "FlipPlay API — Demo Modul 5 (JWT, RBAC, Creator Studio & Upload)",
+    "description": "Postman Collection v2.1 untuk menguji FlipPlay REST API Modul 5 (JWT Auth, RBAC user & creator, Creator Studio CRUD, dan file upload ke disk public). Gunakan header Accept: application/json pada setiap request. Jalankan `Login User` dan `Login Creator` untuk mengisi variable token secara otomatis.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "user_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "creator_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "user_id",
+      "value": "2",
+      "type": "string"
+    },
+    {
+      "key": "media_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "collection_media_id",
+      "value": "2",
+      "type": "string"
+    },
+    {
+      "key": "created_media_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Auth (JWT)",
+      "item": [
+        {
+          "name": "Register User (201 - Role Default User)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Tester FlipPlay\",\n  \"email\": \"tester@flipplay.test\",\n  \"password\": \"password123\",\n  \"role\": \"creator\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "register"]
+            },
+            "description": "Menguji registrasi user baru. Walaupun payload mengirim \"role\": \"creator\", server mengabaikannya dan tetap menyimpan role default \"user\"."
+          }
+        },
+        {
+          "name": "Register Validation Error (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"email\": \"bukan-email\",\n  \"password\": \"123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login User (200 - Auto Save user_token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    if (data.token) {",
+                  "        pm.collectionVariables.set('user_token', data.token);",
+                  "    }",
+                  "    if (data.user && data.user.id) {",
+                  "        pm.collectionVariables.set('user_id', String(data.user.id));",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"raka@flipplay.test\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login Creator (200 - Auto Save creator_token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    if (data.token) {",
+                  "        pm.collectionVariables.set('creator_token', data.token);",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"creator@flipplay.test\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login Wrong Credentials (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"raka@flipplay.test\",\n  \"password\": \"password-salah\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Me - Without Token (401 Unauthenticated)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "me"]
+            }
+          }
+        },
+        {
+          "name": "Me - With User Token (200)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{user_token}}", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "me"]
+            }
+          }
+        },
+        {
+          "name": "Logout User (200 - Blacklist Token)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{user_token}}", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "logout"]
+            }
+          }
+        },
+        {
+          "name": "Me - After Logout / Blacklisted Token (401)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{user_token}}", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "me"]
+            },
+            "description": "Jalankan tepat setelah 'Logout User' untuk membuktikan token yang sudah di-logout tidak dapat dipakai lagi (401). Setelah itu jalankan 'Login User' lagi sebelum menguji folder 3 dan 4."
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Public Catalog",
+      "item": [
+        {
+          "name": "Get All Media (200 - Public)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/media",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media"]
+            }
+          }
+        },
+        {
+          "name": "Search Media by Title (200 - Public)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/media?search=Jujutsu",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media"],
+              "query": [
+                { "key": "search", "value": "Jujutsu" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Show Media Detail (200 - Public)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/media/{{media_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media", "{{media_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. User Collection (Protected auth:api)",
+      "item": [
+        {
+          "name": "Get Users - Without Token (401)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/users",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users"]
+            }
+          }
+        },
+        {
+          "name": "Get Users - With User Token (200)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{user_token}}", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/users",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users"]
+            }
+          }
+        },
+        {
+          "name": "Get User Detail (200)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{user_token}}", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/users/{{user_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users", "{{user_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Add Media to Collection (201)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{user_token}}", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"media_id\": {{collection_media_id}}\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/users/{{user_id}}/collection",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users", "{{user_id}}", "collection"]
+            }
+          }
+        },
+        {
+          "name": "Add Duplicate Media to Collection (409 Conflict)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{user_token}}", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"media_id\": {{collection_media_id}}\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/users/{{user_id}}/collection",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users", "{{user_id}}", "collection"]
+            }
+          }
+        },
+        {
+          "name": "Remove Media from Collection (200)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{user_token}}", "type": "string" }
+              ]
+            },
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/users/{{user_id}}/collection/{{collection_media_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users", "{{user_id}}", "collection", "{{collection_media_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Remove Missing Media from Collection (404)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{user_token}}", "type": "string" }
+              ]
+            },
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/users/{{user_id}}/collection/{{collection_media_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users", "{{user_id}}", "collection", "{{collection_media_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. RBAC Checks (User Token -> 403 Forbidden)",
+      "item": [
+        {
+          "name": "Creator Studio - Without Token (401)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/creator/media",
+              "host": ["{{base_url}}"],
+              "path": ["api", "creator", "media"]
+            }
+          }
+        },
+        {
+          "name": "Creator Studio List - User Token (403 Forbidden)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{user_token}}", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/creator/media",
+              "host": ["{{base_url}}"],
+              "path": ["api", "creator", "media"]
+            }
+          }
+        },
+        {
+          "name": "Creator Studio Create - User Token (403 Forbidden)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{user_token}}", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Percobaan User Biasa\",\n  \"type\": \"anime\",\n  \"genre\": \"Action\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/creator/media",
+              "host": ["{{base_url}}"],
+              "path": ["api", "creator", "media"]
+            }
+          }
+        },
+        {
+          "name": "Public Media Write - User Token (403 Forbidden)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{user_token}}", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Percobaan Bypass Media\",\n  \"type\": \"anime\",\n  \"genre\": \"Action\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/media",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Creator Studio & File Upload (Role Creator)",
+      "item": [
+        {
+          "name": "Creator - List Studio Media (200)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{creator_token}}", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/creator/media",
+              "host": ["{{base_url}}"],
+              "path": ["api", "creator", "media"]
+            }
+          }
+        },
+        {
+          "name": "Creator - Create Media Validation Error (422)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{creator_token}}", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "title", "value": "", "type": "text" },
+                { "key": "episodes", "value": "0", "type": "text" },
+                { "key": "rating", "value": "15", "type": "text" },
+                { "key": "file_path", "type": "file", "src": [], "description": "Opsional: pilih file non-gambar (.txt/.pdf) untuk menguji validasi image|mimes" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/creator/media",
+              "host": ["{{base_url}}"],
+              "path": ["api", "creator", "media"]
+            }
+          }
+        },
+        {
+          "name": "Creator - Create Media + Upload file_path (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const data = pm.response.json();",
+                  "    if (data.data && data.data.id) {",
+                  "        pm.collectionVariables.set('created_media_id', String(data.data.id));",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{creator_token}}", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "title", "value": "Vinland Saga", "type": "text" },
+                { "key": "type", "value": "anime", "type": "text" },
+                { "key": "genre", "value": "Action, Historical", "type": "text" },
+                { "key": "episodes", "value": "48", "type": "text" },
+                { "key": "release_year", "value": "2019", "type": "text" },
+                { "key": "rating", "value": "8.8", "type": "text" },
+                { "key": "description", "value": "Kisah perjalanan Thorfinn mencari arti pejuang sejati.", "type": "text" },
+                { "key": "file_path", "type": "file", "src": [], "description": "Pilih file gambar (.jpg/.jpeg/.png/.webp) max 10 MB sebelum Send" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/creator/media",
+              "host": ["{{base_url}}"],
+              "path": ["api", "creator", "media"]
+            },
+            "description": "Pilih file gambar pada key `file_path` di tab Body > form-data. Setelah 201 Created, ID otomatis tersimpan ke `created_media_id` dan `data.file_url` bisa dibuka langsung di browser."
+          }
+        },
+        {
+          "name": "Creator - Show Created Media (200)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{creator_token}}", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/creator/media/{{created_media_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "creator", "media", "{{created_media_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Creator - Update Media + Replace file_path (200 via _method=PUT)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{creator_token}}", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "_method", "value": "PUT", "type": "text" },
+                { "key": "title", "value": "Vinland Saga", "type": "text" },
+                { "key": "rating", "value": "9.1", "type": "text" },
+                { "key": "file_path", "type": "file", "src": [], "description": "Pilih file gambar baru untuk mengganti file lama" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/creator/media/{{created_media_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "creator", "media", "{{created_media_id}}"]
+            },
+            "description": "Di Laravel/PHP, upload multipart form-data pada update menggunakan method POST dengan field `_method=PUT`."
+          }
+        },
+        {
+          "name": "Creator - Update Media Partial JSON (200 via PUT)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{creator_token}}", "type": "string" }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 9.3\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/creator/media/{{created_media_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "creator", "media", "{{created_media_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Creator - Delete Media & File (200)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{creator_token}}", "type": "string" }
+              ]
+            },
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/creator/media/{{created_media_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "creator", "media", "{{created_media_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Creator - Show Deleted Media (404 Not Found)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{creator_token}}", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/creator/media/{{created_media_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "creator", "media", "{{created_media_id}}"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

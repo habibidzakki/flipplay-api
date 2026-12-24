@@ -18,17 +18,18 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             UserSeeder::class,
+            CreatorSeeder::class,
             MediaSeeder::class,
         ]);
 
         // Populate initial user collections so relational endpoints return sample data immediately.
-        $users = User::all();
+        $users = User::where('role', 'user')->get();
         $media = Media::all();
 
         if ($users->count() >= 3 && $media->count() >= 6) {
-            $users[0]->media()->attach([$media[0]->id, $media[2]->id, $media[4]->id]);
-            $users[1]->media()->attach([$media[1]->id, $media[3]->id]);
-            $users[2]->media()->attach([$media[2]->id, $media[5]->id]);
+            $users[0]->media()->syncWithoutDetaching([$media[0]->id, $media[2]->id, $media[4]->id]);
+            $users[1]->media()->syncWithoutDetaching([$media[1]->id, $media[3]->id]);
+            $users[2]->media()->syncWithoutDetaching([$media[2]->id, $media[5]->id]);
         }
     }
 }
