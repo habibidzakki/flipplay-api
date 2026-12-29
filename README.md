@@ -47,6 +47,16 @@ flipplay-api/
 ```
 
 ---
+## Daftar Fitur & Cara Penggunaan
+
+1. **Autentikasi & Manajemen Sesi (JWT)**
+   - **Cara menggunakan**: Buka halaman `register.html` untuk membuat akun baru (role default: `user`) atau `login.html` menggunakan akun demo untuk masuk. Token JWT disimpan di `localStorage` dan otomatis digunakan pada setiap request API.
+2. **Katalog Publik, Pencarian & Pagination**
+   - **Cara menggunakan**: Buka `index.html` untuk melihat daftar konten FlipPlay, gunakan kolom pencarian untuk memfilter judul, dan tombol navigasi halaman untuk berpindah halaman.
+3. **Koleksi Pribadi (`user`)**
+   - **Cara menggunakan**: Setelah login sebagai `user`, klik tombol tambah/hapus koleksi pada item media di halaman katalog untuk mengelola daftar tontonan pribadi.
+4. **Creator Studio — CRUD & Upload Media (`creator`)**
+   - **Cara menggunakan**: Login menggunakan akun `creator`, lalu buka `creator-studio.html` untuk menambah konten baru (termasuk upload file melalui `FormData`), mengedit data (`_method=PATCH`), atau menghapus media.
 
 ## Cara Menjalankan Backend (Laravel API)
 
