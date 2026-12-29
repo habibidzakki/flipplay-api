@@ -10,4 +10,4 @@
  *
  * Pastikan diakhiri `/api` tanpa garis miring tambahan di belakang.
  */
-export const API_BASE_URL = window.FLIPPLAY_ENV?.API_BASE_URL || 'http://127.0.0.1:8000/api'; // <-- GANTI URL INI dengan domain Railway saat deploy ke Vercel
+export const API_BASE_URL = window.FLIPPLAY_ENV?.API_BASE_URL || 'https://web-production-591a7b1d.up.railway.app/api';
