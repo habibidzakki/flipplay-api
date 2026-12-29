@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Studio — FlipPlay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="./index.html" class="brand" aria-label="FlipPlay, ke beranda">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+                </span>
+                <span class="brand-text">Flip<span class="gradient-text">Play</span></span>
+            </a>
+            <nav class="nav-links">
+                <a href="./index.html" class="nav-link">Katalog</a>
+                <a href="./creator-studio.html" id="nav-creator-studio" class="nav-link active">Creator Studio</a>
+
+                <div id="nav-guest-actions" class="nav-links hidden">
+                    <a href="./login.html" class="btn btn-secondary btn-sm">Login</a>
+                </div>
+
+                <div id="nav-user-actions" class="nav-links">
+                    <span id="nav-user-label" class="user-pill"></span>
+                    <button type="button" id="btn-logout" class="btn btn-danger btn-sm">Logout</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h1>Creator Studio</h1>
+                <p>Kelola katalog konten FlipPlay (CRUD &amp; upload cover gambar ke public storage).</p>
+            </div>
+            <a href="./index.html" class="btn btn-secondary btn-sm">Lihat Katalog Publik</a>
+        </div>
+
+        <div id="studio-alert" class="alert hidden" role="status"></div>
+
+        <div class="studio-layout">
+            <section class="card studio-form-card">
+                <h2 id="form-heading" class="section-title">Tambah Konten Baru</h2>
+
+                <form id="media-form" novalidate>
+                    <div class="form-grid">
+                        <div class="form-group full">
+                            <label for="title">Judul Konten *</label>
+                            <input type="text" id="title" name="title" placeholder="Contoh: Vinland Saga" required>
+                            <span id="error-title" class="field-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="type">Tipe *</label>
+                            <select id="type" name="type" required>
+                                <option value="">-- Pilih Tipe --</option>
+                                <option value="anime">anime</option>
+                                <option value="drama">drama</option>
+                                <option value="movie">movie</option>
+                                <option value="series">series</option>
+                            </select>
+                            <span id="error-type" class="field-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="genre">Genre *</label>
+                            <input type="text" id="genre" name="genre" placeholder="Action, Fantasy" required>
+                            <span id="error-genre" class="field-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="episodes">Jumlah Episode</label>
+                            <input type="number" id="episodes" name="episodes" min="1" placeholder="24">
+                            <span id="error-episodes" class="field-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="release_year">Tahun Rilis</label>
+                            <input type="number" id="release_year" name="release_year" min="1900" max="2030" placeholder="2024">
+                            <span id="error-release_year" class="field-error"></span>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="rating">Rating (0 - 10)</label>
+                            <input type="number" id="rating" name="rating" min="0" max="10" step="0.1" placeholder="8.8">
+                            <span id="error-rating" class="field-error"></span>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="description">Deskripsi</label>
+                            <textarea id="description" name="description" rows="3" placeholder="Sinopsis singkat konten..."></textarea>
+                            <span id="error-description" class="field-error"></span>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="file_path">Cover / Thumbnail (jpg, jpeg, png, webp — maks 10 MB)</label>
+                            <input type="file" id="file_path" name="file_path" accept="image/jpeg,image/png,image/webp">
+                            <span id="error-file_path" class="field-error"></span>
+                            <div id="preview-box" class="preview-box hidden">
+                                <img id="file-preview" class="preview-img" alt="Preview Cover">
+                            </div>
+                            <div class="preview-empty">Preview cover (2:3) muncul di sini</div>
+                        </div>
+                    </div>
+
+                    <div class="media-actions">
+                        <button type="submit" id="btn-submit-media" class="btn btn-primary">Simpan Konten</button>
+                        <button type="button" id="btn-cancel-edit" class="btn btn-secondary hidden">Batal Edit</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="card">
+                <div class="page-header section-header">
+                    <div>
+                        <h2 class="section-title">Daftar Konten Studio</h2>
+                    </div>
+                    <button type="button" id="btn-refresh-studio" class="btn btn-secondary btn-sm">Refresh</button>
+                </div>
+
+                <div id="studio-loading" class="loading-box hidden">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <span>Memuat data Creator Studio...</span>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cover</th>
+                                <th>Judul</th>
+                                <th>Tipe &amp; Genre</th>
+                                <th>Rating</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studio-table-body"></tbody>
+                    </table>
+                </div>
+
+                <div id="studio-pagination" class="pagination"></div>
+            </section>
+        </div>
+    </main>
+
+    <script type="module" src="./js/studio.js"></script>
+</body>
+</html>

@@ -9,6 +9,7 @@ use App\Models\Media;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Storage;
 
 class MediaController extends Controller
 {
@@ -27,11 +28,22 @@ class MediaController extends Controller
     }
 
     /**
-     * Store a newly created media item.
+     * Store a newly created media item (with optional thumbnail upload to public disk).
      */
     public function store(StoreMediaRequest $request): JsonResponse
     {
-        $media = Media::create($request->validated());
+        $data = $request->validated();
+        $data['rating'] = $data['rating'] ?? 0;
+        $data['release_year'] = $data['release_year'] ?? (int) date('Y');
+        $data['episodes'] = ($data['type'] ?? null) === 'movie'
+            ? 1
+            : ($data['episodes'] ?? 1);
+
+        if ($request->hasFile('file_path')) {
+            $data['file_path'] = $request->file('file_path')->store('media', 'public');
+        }
+
+        $media = Media::create($data);
         $media->refresh();
 
         return (new MediaResource($media))
@@ -50,11 +62,37 @@ class MediaController extends Controller
     }
 
     /**
-     * Update the specified media item.
+     * Update the specified media item, replacing any uploaded file cleanly.
      */
     public function update(UpdateMediaRequest $request, Media $media): JsonResponse
     {
-        $media->update($request->validated());
+        $data = $request->validated();
+
+        if (array_key_exists('rating', $data) && $data['rating'] === null) {
+            $data['rating'] = 0;
+        }
+
+        if (array_key_exists('release_year', $data) && $data['release_year'] === null) {
+            $data['release_year'] = (int) date('Y');
+        }
+
+        $effectiveType = $data['type'] ?? $media->type;
+        if ($effectiveType === 'movie') {
+            $data['episodes'] = 1;
+        } elseif (array_key_exists('episodes', $data) && $data['episodes'] === null) {
+            $data['episodes'] = 1;
+        }
+
+        if ($request->hasFile('file_path')) {
+            if ($media->file_path) {
+                Storage::disk('public')->delete($media->file_path);
+            }
+            $data['file_path'] = $request->file('file_path')->store('media', 'public');
+        } else {
+            unset($data['file_path']);
+        }
+
+        $media->update($data);
 
         return (new MediaResource($media))
             ->response()
@@ -62,10 +100,14 @@ class MediaController extends Controller
     }
 
     /**
-     * Remove the specified media item from storage.
+     * Remove the specified media item and its stored file from disk.
      */
     public function destroy(Media $media): JsonResponse
     {
+        if ($media->file_path) {
+            Storage::disk('public')->delete($media->file_path);
+        }
+
         $media->delete();
 
         return response()->json([

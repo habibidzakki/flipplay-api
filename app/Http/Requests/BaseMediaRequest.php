@@ -41,6 +41,9 @@ abstract class BaseMediaRequest extends FormRequest
             'rating.min' => 'Rating minimal 0.',
             'rating.max' => 'Rating maksimal 10.',
             'description.string' => 'Deskripsi media harus berupa teks.',
+            'file_path.image' => 'File harus berupa gambar.',
+            'file_path.mimes' => 'Format gambar harus jpg, jpeg, png, atau webp.',
+            'file_path.max' => 'Ukuran gambar maksimal 10 MB.',
         ];
     }
 }

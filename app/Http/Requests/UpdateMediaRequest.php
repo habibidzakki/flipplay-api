@@ -27,6 +27,7 @@ class UpdateMediaRequest extends BaseMediaRequest
             'release_year' => ['sometimes', 'nullable', 'integer', 'min:1900', 'max:2030'],
             'rating' => ['sometimes', 'nullable', 'numeric', 'min:0', 'max:10'],
             'description' => ['sometimes', 'nullable', 'string'],
+            'file_path' => ['sometimes', 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ];
     }
 }

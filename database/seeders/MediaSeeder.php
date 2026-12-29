@@ -88,7 +88,10 @@ class MediaSeeder extends Seeder
         ];
 
         foreach ($mediaItems as $item) {
-            Media::create($item);
+            Media::firstOrCreate(
+                ['title' => $item['title']],
+                $item
+            );
         }
     }
 }
